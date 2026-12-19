@@ -23,6 +23,10 @@ class Checks(unittest.TestCase):
     def test_success(self):
         self.assertTrue(acceptable(["start", "restore"], {"start": "pass", "restore": "pass"}))
 
+    def test_recovery_documented(self):
+        notes = (ROOT / "docs/verification.md").read_text("utf-8")
+        self.assertIn("## 복구 확인", notes)
+
     def test_repository_scope(self):
         names = subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).decode().split("\0")
         self.assertTrue(set(names[:-1]).issubset(ALLOWED), "Review public file list")
